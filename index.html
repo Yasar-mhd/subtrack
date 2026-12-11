@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a22" />
+    <meta name="description" content="Subtrack keeps your recurring subscriptions and upcoming charges in view." />
+    <title>Subtrack — Recurring, under control.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-top"></div><div class="ambient ambient-bottom"></div>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Subtrack overview"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="13" ry="7" transform="rotate(-42 20 20)"/><path d="M16.2 24.8c.8 1.1 2.2 1.7 4.2 1.7 2.4 0 3.8-1 3.8-2.5 0-1.4-1-2-3.5-2.5-2.3-.5-3.3-1.2-3.3-2.6 0-1.5 1.3-2.5 3.5-2.5 1.8 0 3.1.6 3.8 1.7"/></svg></span><span>subtrack</span></a>
+      <div class="nav-divider"></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-route="overview"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></button>
+        <button class="nav-link" data-route="subscriptions"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Subscriptions</span></button>
+        <button class="nav-link" data-route="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Calendar</span></button>
+        <button class="nav-link" data-route="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.2a7 7 0 0 1-.1 1.8Z" transform="translate(-1 -1)"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="topbar-actions"><button class="button button-primary add-trigger"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add subscription</span></button><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
+    </header>
+
+    <main class="shell">
+      <section class="page-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR MONEY, IN MOTION</div><h1 id="page-title">Recurring, <em>under control.</em></h1><p id="page-subtitle">A clearer view of every recurring charge.</p></div>
+        <div class="heading-actions"><div class="period-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="today-label"></span></div></div>
+      </section>
+
+      <div class="demo-notice" id="demo-notice"><span class="demo-spark">✦</span><span>You’re exploring with sample subscriptions.</span><button id="clear-demo">Clear sample data</button></div>
+
+      <section class="metric-band" aria-label="Subscription overview">
+        <article class="metric metric-accent"><span class="metric-label">Monthly spend</span><div class="metric-row"><strong id="monthly-total">$0</strong><span class="metric-glyph">↗</span></div><span class="metric-note">Across all active plans</span></article>
+        <article class="metric"><span class="metric-label">Annual projection</span><div class="metric-row"><strong id="annual-total">$0</strong></div><span class="metric-note">If everything stays the same</span></article>
+        <article class="metric"><span class="metric-label">Active services</span><div class="metric-row"><strong id="active-count">00</strong><span class="metric-mini"><span class="pulse-dot"></span> on track</span></div><span class="metric-note">Subscriptions you’re using</span></article>
+        <article class="metric metric-next"><span class="metric-label">Next renewal</span><div class="metric-row"><strong id="next-charge-title">Nothing due</strong></div><span class="metric-note" id="next-charge-note">Add a subscription to get started</span></article>
+      </section>
+
+      <div class="overview-grid" id="overview-grid">
+        <section class="panel chart-panel">
+          <div class="panel-head"><div><div class="section-kicker">THE BIG PICTURE</div><h2>Spending pulse</h2></div><div class="select-chip">Next 6 months</div></div>
+          <div class="chart-summary"><strong id="chart-value"></strong><span id="chart-change"></span></div>
+          <div class="chart-wrap" id="spending-chart" role="img" aria-label="Subscription spending trend chart"></div>
+          <div class="chart-foot"><span>Scheduled charges by month · next 6 months</span><span class="chart-legend"><i></i> Upcoming spend</span></div>
+        </section>
+        <section class="panel upcoming-panel">
+          <div class="panel-head"><div><div class="section-kicker">ON THE HORIZON</div><h2>Coming up</h2></div><button class="text-action" data-route="calendar">View calendar <span>↗</span></button></div>
+          <div class="upcoming-list" id="upcoming-list"></div>
+        </section>
+      </div>
+
+      <section class="subscriptions-section" id="subscriptions-section">
+        <div class="section-title-row"><div><div class="section-kicker">YOUR LINEUP</div><h2>Your subscriptions <span class="title-count" id="list-count">00</span></h2></div><button class="text-action" data-route="subscriptions">View all <span>↗</span></button></div>
+        <div class="subscription-list" id="subscription-preview"></div>
+      </section>
+
+      <section class="route-view hidden" id="subscriptions-view">
+        <div class="route-toolbar"><label class="searchbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Find a subscription" aria-label="Search subscriptions"></label><select id="status-filter" class="filter-select" aria-label="Filter by status"><option value="all">All statuses</option><option value="active">Active</option><option value="paused">Paused</option></select><select id="category-filter" class="filter-select" aria-label="Filter by category"><option value="all">All categories</option></select><button class="button button-primary add-trigger">＋ Add subscription</button></div>
+        <div class="subscription-list full-list" id="all-subscriptions"></div>
+      </section>
+
+      <section class="route-view hidden" id="calendar-view">
+        <div class="calendar-layout"><div class="panel calendar-panel"><div class="calendar-header"><button class="icon-button" id="prev-month" aria-label="Previous month">‹</button><div><div class="section-kicker">BILLING SCHEDULE</div><h2 id="calendar-month"></h2></div><button class="icon-button" id="next-month" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendar-grid"></div></div><aside class="panel calendar-agenda"><div class="section-kicker">SELECTED MONTH</div><h2>Charge schedule</h2><div id="calendar-agenda-list"></div></aside></div>
+      </section>
+
+      <section class="route-view hidden" id="settings-view">
+        <div class="settings-intro"><div class="section-kicker">MAKE IT YOURS</div><h2>Your preferences</h2><p>Small details that make Subtrack feel like yours.</p></div>
+        <div class="panel settings-panel"><label class="setting-row"><span><strong>Preferred currency</strong><small>Used as the default for subscriptions you add. Existing plans keep their currency.</small></span><select id="currency-setting" class="filter-select"><option value="USD">USD · US Dollar</option><option value="INR">INR · Indian Rupee</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option></select></label><label class="setting-row"><span><strong>Start of week</strong><small>Choose the first day in your calendar.</small></span><select id="week-setting" class="filter-select"><option value="1">Monday</option><option value="0">Sunday</option></select></label><div class="setting-row"><span><strong>Sample subscriptions</strong><small>Reset the demo workspace to its original example data.</small></span><button id="restore-demo" class="button button-secondary">Restore sample data</button></div><div class="setting-row"><span><strong>Your data</strong><small>Subscriptions are stored in this browser on this device.</small></span><button id="export-data" class="button button-secondary">Export data</button></div></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>SUBTRACK <span class="footer-mark">✳</span> MADE FOR CLARITY</span><span id="footer-total"></span><a href="#top" id="back-to-top">Back to top ↑</a></footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="section-kicker">ADD TO YOUR LINEUP</div><h2 id="modal-title">New subscription</h2></div><button class="icon-button modal-close" aria-label="Close dialog">×</button></div><form id="subscription-form"><input type="hidden" id="subscription-id"><div class="form-grid"><label class="form-field full"><span>Service name</span><input id="service-name" required maxlength="48" placeholder="e.g. Figma" autocomplete="off"></label><label class="form-field"><span>Price</span><div class="price-input"><span id="form-currency">$</span><input id="service-price" required type="number" min="0.01" step="0.01" placeholder="0.00"></div></label><label class="form-field"><span>Currency</span><select id="service-currency"><option value="USD">USD · Dollar</option><option value="INR">INR · Rupee</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · Pound</option><option value="CAD">CAD · Dollar</option><option value="AUD">AUD · Dollar</option></select></label><label class="form-field"><span>Billing cycle</span><select id="service-cycle"><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="weekly">Weekly</option><option value="quarterly">Quarterly</option></select></label><label class="form-field"><span>Next charge</span><input id="service-date" type="date" required></label><label class="form-field"><span>Category</span><select id="service-category"><option>Entertainment</option><option>Productivity</option><option>Design</option><option>Cloud storage</option><option>Utilities</option><option>Health & fitness</option><option>Other</option></select></label><label class="form-field full"><span>Notes <i>optional</i></span><input id="service-notes" maxlength="120" placeholder="A note for future you"></label></div><div class="modal-actions"><button type="button" class="button button-secondary modal-close">Cancel</button><button type="submit" class="button button-primary" id="save-subscription">Save subscription <span>↗</span></button></div></form></section></div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
